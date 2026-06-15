@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services &amp; Pricing — Studio Arc</title>
+  <meta name="description" content="Studio Arcのサービス内容と料金プラン。UI/UXデザイン・フロントエンド開発・ブランディング。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ===== Service Detail ===== */
+    .service-detail {
+      background: var(--color-surface);
+    }
+    .service-detail-grid {
+      display: grid;
+      gap: 5rem;
+    }
+    .service-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .service-item:nth-child(even) .service-item-visual {
+      order: -1;
+    }
+    @media (max-width: 768px) {
+      .service-item { grid-template-columns: 1fr; }
+      .service-item:nth-child(even) .service-item-visual { order: 0; }
+    }
+    .service-item-visual {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      border: 1px solid var(--color-border);
+    }
+    .visual-1 { background: linear-gradient(135deg, #1e1a4a, #3d2f8f); }
+    .visual-2 { background: linear-gradient(135deg, #1a2a3a, #2f5a8f); }
+    .visual-3 { background: linear-gradient(135deg, #2a1a2a, #5a2f7a); }
+    .service-item-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+    }
+    .service-item-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .service-item-desc {
+      color: var(--color-text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .service-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    .service-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      flex-shrink: 0;
+    }
+
+    /* ===== Pricing ===== */
+    .pricing {
+      background: var(--color-bg);
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+    .pricing-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      padding: 2rem;
+      background: var(--color-surface);
+      transition: border-color var(--transition), transform var(--transition);
+      position: relative;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(124, 110, 255, 0.35);
+    }
+    .pricing-card.featured {
+      border-color: var(--color-accent);
+      background: linear-gradient(180deg, rgba(124, 110, 255, 0.08) 0%, var(--color-surface) 100%);
+    }
+    .pricing-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+    .pricing-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .pricing-price {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.25rem;
+    }
+    .pricing-price span {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+    }
+    .pricing-note {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      margin-bottom: 1.75rem;
+    }
+    .pricing-divider {
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: 1.75rem;
+    }
+    .pricing-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+    .pricing-features li .check {
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+      color: var(--color-accent);
+    }
+
+    /* ===== Process ===== */
+    .process {
+      background: var(--color-surface);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 5%;
+      right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+      opacity: 0.3;
+    }
+    @media (max-width: 640px) {
+      .process-steps::before { display: none; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    .process-step {
+      text-align: center;
+      padding: 0 1rem;
+    }
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(124, 110, 255, 0.4);
+      background: rgba(124, 110, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--color-accent);
+      margin: 0 auto 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .step-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 0.375rem;
+    }
+    .step-desc {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a href="../" class="logo">Studio Arc</a>
+    <nav class="site-nav">
+      <a href="../service/" aria-current="page">Services</a>
+      <a href="../works/">Works</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <a href="../contact/" class="btn btn-primary btn-sm">お問い合わせ</a>
+  </header>
+
+  <main>
+
+  <!-- ===== Page Header ===== -->
+  <section class="page-header">
+    <div class="container">
+      <p class="section-label reveal">Services</p>
+      <h1 class="page-header-title reveal">サービス・料金</h1>
+      <p class="page-header-desc reveal">
+        ビジネスの成長を加速させる、三つのコアサービスと明確な料金体系でご支援します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Service Detail ===== -->
+  <section class="service-detail">
+    <div class="container">
+      <div class="service-detail-grid">
+
+        <div class="service-item">
+          <div class="service-item-visual visual-1 reveal">🎨</div>
+          <div class="reveal">
+            <p class="service-item-label">Service 01</p>
+            <h2 class="service-item-title">UI / UX デザイン</h2>
+            <p class="service-item-desc">
+              ユーザーリサーチから始まり、情報設計・ワイヤーフレーム・プロトタイプ・ビジュアルデザインまで、
+              使いやすく美しいデジタル体験を一貫して設計します。
+            </p>
+            <ul class="service-list">
+              <li>ユーザーリサーチ・ペルソナ設計</li>
+              <li>情報アーキテクチャ・ユーザーフロー</li>
+              <li>ワイヤーフレーム・プロトタイプ</li>
+              <li>UI デザイン・デザインシステム構築</li>
+              <li>ユーザビリティテスト</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-item-visual visual-2 reveal">⚡</div>
+          <div class="reveal">
+            <p class="service-item-label">Service 02</p>
+            <h2 class="service-item-title">フロントエンド開発</h2>
+            <p class="service-item-desc">
+              React / Next.js を中心に、パフォーマンス・アクセシビリティ・SEO を重視した
+              モダンなウェブアプリケーションを構築します。デザインを忠実かつ高速に実装します。
+            </p>
+            <ul class="service-list">
+              <li>React / Next.js アプリケーション開発</li>
+              <li>レスポンシブ・モバイルファースト実装</li>
+              <li>パフォーマンス最適化（Core Web Vitals）</li>
+              <li>アクセシビリティ対応（WCAG 2.1 AA）</li>
+              <li>CMS 連携（Contentful / Sanity / Notion）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-item">
+          <div class="service-item-visual visual-3 reveal">🚀</div>
+          <div class="reveal">
+            <p class="service-item-label">Service 03</p>
+            <h2 class="service-item-title">ブランディング</h2>
+            <p class="service-item-desc">
+              ブランドの核となる価値・世界観を言語化し、ロゴ・カラー・タイポグラフィ・トーン&amp;マナーまで、
+              一貫したブランドアイデンティティを構築します。
+            </p>
+            <ul class="service-list">
+              <li>ブランド戦略・ポジショニング</li>
+              <li>ロゴ・ビジュアルアイデンティティ設計</li>
+              <li>ブランドガイドライン策定</li>
+              <li>コピーライティング・トーン&amp;マナー</li>
+              <li>名刺・パッケージ等オフラインツール</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Pricing ===== -->
+  <section class="pricing">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="section-label">Pricing</p>
+        <h2 class="section-title">料金プラン</h2>
+        <p class="section-desc">
+          プロジェクトの規模・ご要件に合わせて柔軟にご対応します。
+          まずはご相談ください。
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card reveal">
+          <p class="pricing-name">Starter</p>
+          <p class="pricing-price">¥150,000 <span>〜</span></p>
+          <p class="pricing-note">ランディングページ・コーポレートサイト向け</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> デザイン最大5画面</li>
+            <li><span class="check">✓</span> レスポンシブ対応</li>
+            <li><span class="check">✓</span> 基本SEO設定</li>
+            <li><span class="check">✓</span> 納期 3〜4週間</li>
+            <li><span class="check">✓</span> 修正2回まで</li>
+          </ul>
+          <a href="../contact/" class="btn btn-ghost btn-block">相談する</a>
+        </div>
+
+        <div class="pricing-card featured reveal">
+          <span class="pricing-badge">Most Popular</span>
+          <p class="pricing-name">Standard</p>
+          <p class="pricing-price">¥350,000 <span>〜</span></p>
+          <p class="pricing-note">サービスサイト・ブランドサイト向け</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> デザイン最大15画面</li>
+            <li><span class="check">✓</span> UIコンポーネント設計</li>
+            <li><span class="check">✓</span> CMS 連携</li>
+            <li><span class="check">✓</span> アクセシビリティ対応</li>
+            <li><span class="check">✓</span> 納期 6〜8週間</li>
+            <li><span class="check">✓</span> 修正5回まで</li>
+          </ul>
+          <a href="../contact/" class="btn btn-primary btn-block">相談する</a>
+        </div>
+
+        <div class="pricing-card reveal">
+          <p class="pricing-name">Enterprise</p>
+          <p class="pricing-price">要相談</p>
+          <p class="pricing-note">大規模サービス・長期パートナーシップ向け</p>
+          <div class="pricing-divider"></div>
+          <ul class="pricing-features">
+            <li><span class="check">✓</span> 画面数制限なし</li>
+            <li><span class="check">✓</span> デザインシステム構築</li>
+            <li><span class="check">✓</span> チーム埋め込み対応</li>
+            <li><span class="check">✓</span> 月次レポート・KPI管理</li>
+            <li><span class="check">✓</span> 優先対応・SLA設定</li>
+            <li><span class="check">✓</span> 修正無制限</li>
+          </ul>
+          <a href="../contact/" class="btn btn-ghost btn-block">相談する</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="process">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="section-label">Process</p>
+        <h2 class="section-title">制作の流れ</h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <p class="step-title">ヒアリング</p>
+          <p class="step-desc">目標・課題・予算・スケジュールをオンラインでお聞きします</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <p class="step-title">提案・見積</p>
+          <p class="step-desc">ご要件をもとに提案書と見積書を3営業日以内にご提出</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <p class="step-title">設計・制作</p>
+          <p class="step-desc">週次で進捗共有しながら、リサーチ→設計→デザイン→実装</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <p class="step-title">修正・確認</p>
+          <p class="step-desc">フィードバックをもとに修正。品質チェック後に納品</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">05</div>
+          <p class="step-title">納品・支援</p>
+          <p class="step-desc">リリース後も必要に応じてアフターサポートを提供</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="container">
+      <p class="section-label reveal">Contact</p>
+      <h2 class="cta-title reveal">
+        まずは、<br />
+        <span>無料相談から。</span>
+      </h2>
+      <p class="cta-desc reveal">
+        料金・スケジュール・進め方など、どんな些細なことでもお気軽にご相談ください。
+      </p>
+      <div class="cta-group reveal">
+        <a href="../contact/" class="btn btn-primary">
+          無料相談を申し込む
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="../works/" class="btn btn-ghost">実績を見る</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p class="footer-copy">© 2026 Studio Arc. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法</a>
+      <a href="#">Twitter / X</a>
+    </nav>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

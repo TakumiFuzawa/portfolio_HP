@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>制作実績 詳細 — Studio Arc</title>
+  <meta name="description" content="Studio Arc 制作実績の詳細ページ。現在準備中です。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .under-construction {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem var(--gutter) 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .under-construction::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(124, 110, 255, 0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .uc-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .uc-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .uc-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .uc-desc {
+      color: var(--color-text-muted);
+      font-size: 1.0625rem;
+      max-width: 440px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .uc-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a href="../" class="logo">Studio Arc</a>
+    <nav class="site-nav">
+      <a href="../service/">Services</a>
+      <a href="../works/" aria-current="page">Works</a>
+      <a href="../contact/">Contact</a>
+    </nav>
+    <a href="../contact/" class="btn btn-primary btn-sm">お問い合わせ</a>
+  </header>
+
+  <main>
+    <div class="under-construction">
+      <div class="uc-icon" aria-hidden="true">🚧</div>
+      <p class="uc-label">Coming Soon</p>
+      <h1 class="uc-title">ページを準備中です</h1>
+      <p class="uc-desc">
+        制作実績の詳細ページは現在制作中です。<br />
+        プロジェクトの詳細についてはお問い合わせよりご確認ください。
+      </p>
+      <div class="uc-actions">
+        <a href="../works/" class="btn btn-ghost">← 実績一覧に戻る</a>
+        <a href="../contact/" class="btn btn-primary">
+          お問い合わせ
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p class="footer-copy">© 2026 Studio Arc. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法</a>
+      <a href="#">Twitter / X</a>
+    </nav>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

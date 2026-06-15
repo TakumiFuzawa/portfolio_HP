@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Studio Arc</title>
+  <meta name="description" content="Studio Arcへのお問い合わせ。プロジェクト相談・見積もり依頼はこちらから。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* ===== Contact Layout ===== */
+    .contact-section {
+      background: var(--color-surface);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* ===== Info Side ===== */
+    .contact-info-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .contact-info-desc {
+      color: var(--color-text-muted);
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-method {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-alt);
+      transition: border-color var(--transition);
+    }
+    .contact-method:hover {
+      border-color: rgba(124, 110, 255, 0.35);
+    }
+    .method-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(124, 110, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.125rem;
+      flex-shrink: 0;
+    }
+    .method-label {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .method-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .faq-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 0.875rem;
+    }
+    .faq-q {
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+    .faq-a {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ===== Form ===== */
+    .contact-form-wrap {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+    }
+    .form-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+    .form-label .req {
+      color: var(--color-accent-2);
+      margin-left: 0.25rem;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text);
+      font-size: 0.9375rem;
+      font-family: var(--font-base);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      appearance: none;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--color-text-muted);
+      opacity: 0.6;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(124, 110, 255, 0.15);
+    }
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238888aa' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+    .form-select option { background: var(--color-surface); }
+    .form-textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    .form-privacy {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+    .form-privacy a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 0.875rem;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ===== Success State ===== */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .form-success .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .form-success h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .form-success p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <a href="../" class="logo">Studio Arc</a>
+    <nav class="site-nav">
+      <a href="../service/">Services</a>
+      <a href="../works/">Works</a>
+      <a href="../contact/" aria-current="page">Contact</a>
+    </nav>
+    <a href="../contact/" class="btn btn-primary btn-sm">お問い合わせ</a>
+  </header>
+
+  <main>
+
+  <!-- ===== Page Header ===== -->
+  <section class="page-header">
+    <div class="container">
+      <p class="section-label reveal">Contact</p>
+      <h1 class="page-header-title reveal">お問い合わせ</h1>
+      <p class="page-header-desc reveal">
+        プロジェクトのご相談・お見積もり依頼など、まずはお気軽にご連絡ください。
+        2営業日以内にご返信します。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div>
+          <h2 class="contact-info-title reveal">一緒に、課題を解決しましょう</h2>
+          <p class="contact-info-desc reveal">
+            新規プロジェクト・既存サイトの改善・長期パートナーシップなど、
+            どんなご要件でもお気軽にご相談ください。初回相談は無料です。
+          </p>
+
+          <div class="contact-methods reveal">
+            <div class="contact-method">
+              <div class="method-icon">✉️</div>
+              <div>
+                <p class="method-label">メール</p>
+                <p class="method-value">hello@studio-arc.jp</p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon">🐦</div>
+              <div>
+                <p class="method-label">Twitter / X</p>
+                <p class="method-value">@studio_arc</p>
+              </div>
+            </div>
+            <div class="contact-method">
+              <div class="method-icon">⏱️</div>
+              <div>
+                <p class="method-label">返信目安</p>
+                <p class="method-value">2営業日以内</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ -->
+          <h3 class="faq-title reveal">よくあるご質問</h3>
+          <div class="faq-list reveal">
+            <div class="faq-item">
+              <p class="faq-q">Q. 相談だけでも大丈夫ですか？</p>
+              <p class="faq-a">もちろんです。初回相談は無料です。まずはご要件をお聞かせください。</p>
+            </div>
+            <div class="faq-item">
+              <p class="faq-q">Q. 予算が少ないのですが…</p>
+              <p class="faq-a">規模や優先事項をヒアリングしたうえで、ご予算内での提案を考えます。遠慮なくご相談ください。</p>
+            </div>
+            <div class="faq-item">
+              <p class="faq-q">Q. 一部だけ（デザインのみなど）依頼できますか？</p>
+              <p class="faq-a">デザインのみ・開発のみ・ブランディングのみのご依頼も承っています。</p>
+            </div>
+            <div class="faq-item">
+              <p class="faq-q">Q. 支払いはいつですか？</p>
+              <p class="faq-a">着手金50%・納品時50%が基本です。長期プロジェクトは月次払いにも対応しています。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap reveal">
+          <h2 class="form-title">お問い合わせフォーム</h2>
+
+          <!-- Formspree endpoint を使用 -->
+          <form id="contactForm" action="https://formspree.io/f/xwvjader" method="POST" novalidate>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="name">お名前<span class="req">*</span></label>
+                <input class="form-input" type="text" id="name" name="name" placeholder="田中 蓮" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="company">会社名</label>
+                <input class="form-input" type="text" id="company" name="company" placeholder="株式会社○○" autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">メールアドレス<span class="req">*</span></label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="hello@example.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="type">ご依頼の種類<span class="req">*</span></label>
+              <select class="form-select" id="type" name="type" required>
+                <option value="" disabled selected>選択してください</option>
+                <option value="ui-ux">UI / UX デザイン</option>
+                <option value="frontend">フロントエンド開発</option>
+                <option value="branding">ブランディング</option>
+                <option value="full">デザイン＋開発（フルセット）</option>
+                <option value="consult">相談・ご質問のみ</option>
+                <option value="other">その他</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="budget">ご予算感</label>
+              <select class="form-select" id="budget" name="budget">
+                <option value="" disabled selected>おおよその予算を選択</option>
+                <option value="under-100k">〜 100,000円</option>
+                <option value="100-300k">100,000 〜 300,000円</option>
+                <option value="300-500k">300,000 〜 500,000円</option>
+                <option value="500k-1m">500,000 〜 1,000,000円</option>
+                <option value="over-1m">1,000,000円〜</option>
+                <option value="undecided">未定・相談したい</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">ご相談内容<span class="req">*</span></label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="プロジェクトの概要・課題・ご要望など、お気軽にご記入ください。" required></textarea>
+            </div>
+
+            <p class="form-privacy">
+              送信することで<a href="#">プライバシーポリシー</a>に同意したものとみなします。
+              お預かりした個人情報はお問い合わせへの返答にのみ使用します。
+            </p>
+
+            <button type="submit" class="btn btn-primary form-submit">
+              送信する
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <h3>送信が完了しました</h3>
+            <p>2営業日以内にご返信いたします。<br />しばらくお待ちください。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <p class="footer-copy">© 2026 Studio Arc. All rights reserved.</p>
+    <nav class="footer-links">
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">特定商取引法</a>
+      <a href="#">Twitter / X</a>
+    </nav>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    const success = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          form.style.display = 'none';
+          success.style.display = 'block';
+        } else {
+          alert('送信に失敗しました。メールにてご連絡ください。');
+        }
+      } catch {
+        alert('送信に失敗しました。メールにてご連絡ください。');
+      }
+    });
+  </script>
+</body>
+</html>
